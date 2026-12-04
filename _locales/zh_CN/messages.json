@@ -374,5 +374,14 @@
     "context_menu_enabled_title": {
         "message": " ",
         "description": "not needed, only to prevent exceptions"
+    },
+    "donate_dialog_title": {
+        "message": "支持 ClearURLs"
+    },
+    "donate_dialog_message": {
+        "message": "感谢你使用 ClearURLs。你的支持是我们持续开发这款扩展的动力。如果你喜欢 ClearURLs，欢迎捐赠。"
+    },
+    "donate_dialog_close": {
+        "message": "关闭捐赠对话框"
     }
 }
