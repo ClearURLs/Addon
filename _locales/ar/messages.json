@@ -16,7 +16,7 @@
         "description": "يشير كود الحالة هذا الى أنه لا يمكن بدء ClearURLs بطريقة صحيحة. "
     },
     "hash_status_code_5": {
-        "message": "أوبس شيء حدث خطأ ! ",
+        "message": "عذرًا، حدث خطأ! ",
         "description": "يشير كود الحالة هذا الى أنه قد حدث خطأ أثناء تعديل قواعد ClearURLs. "
     },
     "log_redirect": {
@@ -24,7 +24,7 @@
         "description": "يتم استخدام مجموعة الحروف هذه في اعادة الاتجاه في سجل ClearURLs. "
     },
     "log_domain_blocked": {
-        "message": "تم اقفال هذا النطاق ",
+        "message": "تم حظر هذا النطاق ",
         "description": "يتم استخدام مجموعة الحروف هذه في النطاقات التي تم اعاقتها في سجل ClearURLs. "
     },
     "check_os_log": {
@@ -32,7 +32,7 @@
         "description": "يتم استخدام هذه السلسلة في بدء سجل ClearURLs. "
     },
     "log_html_page_title": {
-        "message": "Log من ClearURLs ",
+        "message": "سجل ClearURLs ",
         "description": "يتم استخدام مجموعة الحروف هذه كنص رأس في صفحة السجل. "
     },
     "log_html_table_head_1": {
@@ -52,7 +52,7 @@
         "description": "يتم استخدام مجموعة الحروف هذه كعنوان جدول في صفحة السجل. "
     },
     "log_html_reset_button": {
-        "message": "ارجاع ",
+        "message": "إعادة ضبط ",
         "description": "يتم استخدام مجموعة الحروف هذه لاختيار اعادة الضبط في صفحة السجل. "
     },
     "log_html_reset_button_title": {
@@ -60,7 +60,7 @@
         "description": "يتم استخدام هذه العبارة كعنوان لاختيار اعادة الضبط في صفحة السجل. "
     },
     "popup_html_configs_head": {
-        "message": "Configs ",
+        "message": "الإعدادات ",
         "description": "يتم استخدام هذه السلسلة كعنوان للتوصيف في الصفحة المظهرة. "
     },
     "popup_html_configs_switch_filter": {
@@ -104,7 +104,7 @@
         "description": "يتم استخدام مجموعة الحروف هذه كاسم للنسبة المئوية للعناصر التي تم اعاقتها في الصفحة المظهرة. "
     },
     "popup_html_statistics_reset_button": {
-        "message": "ارجاع ",
+        "message": "إعادة ضبط ",
         "description": "يتم استخدام هذه العبارة كاسم لاختيار ارجاع الاحصائيات في الصفحة popup. "
     },
     "popup_html_statistics_reset_button_title": {
@@ -156,7 +156,7 @@
         "description": "يتم استخدام مجموعة الحروف هذه كاسم لعلامة اللون التي تم تعليمها. "
     },
     "setting_html_reset_button": {
-        "message": "ارجاع ",
+        "message": "إعادة ضبط ",
         "description": "يتم استخدام هذه العبارة كاسم لاختيار اعادة الضبط في صفحة المحددات. "
     },
     "setting_html_reset_button_title": {
@@ -168,7 +168,7 @@
         "description": "يتم استخدام مجموعة الحروف هذه كاسم للعلامة المميزة لعنوان url للقاعدة. "
     },
     "settings_html_save_button": {
-        "message": "حفظ & اعادة تحميل اضافة ",
+        "message": "حفظ وإعادة تحميل الإضافة ",
         "description": "يتم استخدام مجموعة الحروف هذه كاسم لملف sae&reload في صفحة المحددات. "
     },
     "settings_html_save_button_title": {
@@ -198,6 +198,18 @@
     "donate_button": {
         "message": "تبرع لمبتكر ClearURLs. ",
         "description": "يتم استخدام مجموعة الحروف هذه للاشارة الى صفحة تبرع. "
+    },
+    "donate_dialog_title": {
+        "message": "نرجو التفكير في التبرع",
+        "description": "يُستخدم هذا النص كعنوان لنافذة التبرع."
+    },
+    "donate_dialog_message": {
+        "message": "شكرًا لاستخدامك ClearURLs. دعمك تشجيع كبير لاستمرار تطوير هذه الإضافة. إن أعجبتك ClearURLs، نرجو التفكير في التبرع.",
+        "description": "يُستخدم هذا النص كرسالة في نافذة التبرع."
+    },
+    "donate_dialog_close": {
+        "message": "إغلاق نافذة التبرع",
+        "description": "يُستخدم هذا النص كتسمية لزر إغلاق نافذة التبرع."
     },
     "clipboard_copy_link": {
         "message": "نسخ مكان وصلة نظيفة ",
@@ -282,7 +294,7 @@
         }
     },
     "blocked_html_title": {
-        "message": "تم تجميع هذا الموقع بواسطة <b>ClearURLs</b> ",
+        "message": "تم حظر هذا الموقع بواسطة <b>ClearURLs</b> ",
         "description": "يتم استخدام مجموعة الحروف هذه كعنوان في صفحة الموقع التي تم اعاقتها. "
     },
     "blocked_html_body": {
