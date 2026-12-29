@@ -26,14 +26,12 @@ var log = {};
 * Reset the global log
 */
 function resetGlobalLog(){
-    let obj = {"log": []};
-
-    browser.runtime.sendMessage({
-        function: "setData",
-        params: ['log', JSON.stringify(obj)]
+    return browser.runtime.sendMessage({
+        function: "resetStoredLog",
+        params: []
+    }).then(() => {
+        location.reload();
     }).catch(handleError);
-
-    location.reload();
 }
 
 /**

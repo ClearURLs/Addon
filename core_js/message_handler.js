@@ -35,7 +35,7 @@ function handleMessage(request, sender, sendResponse)
     {
         let response = fn.apply(null, request.params);
 
-        return Promise.resolve({response});
+        return Promise.resolve(response).then(value => ({response: value}));
     }
 }
 

@@ -85,6 +85,12 @@ function saveOnDisk(keys) {
     browser.storage.local.set(json).catch(handleError);
 }
 
+// Acknowledge the reset only after the empty log has been persisted.
+function resetStoredLog() {
+    storage.log = {log: []};
+    return browser.storage.local.set({log: storageDataAsString('log')});
+}
+
 /**
  * Schedule to save a key to disk in 30 seconds.
  * @param  {String} key
