@@ -21,7 +21,6 @@
 * This script is responsible for the core functionalities.
 */
 var providers = [];
-var prvKeys = [];
 var siteBlockedAlert = 'javascript:void(0)';
 var dataHash;
 var localDataHash;
@@ -222,23 +221,28 @@ function removeFieldsFormURL(provider, pureUrl, quiet = false, request = null) {
 }
 
 function start() {
-    /**
-     * Initialize the JSON provider object keys.
-     *
-     * @param {object} obj
-     */
-    function getKeys(obj) {
-        prvKeys = getProviderKeys(obj);
-    }
-
-    /**
-     * Initialize the providers form the JSON object.
-     *
-     */
-    function createProviders() {
-        let data = storage.ClearURLsData;
+    // Build a complete replacement before switching away from the active rules.
+    function createProviders(data) {
+        if (!data || !data.providers || typeof data.providers !== "object" || Array.isArray(data.providers)) {
+            throw new Error("Invalid providers");
+        }
+        const prvKeys = getProviderKeys(data.providers);
+        if (!prvKeys.length) throw new Error("Empty providers");
+        const providers = [];
 
         for (let p = 0; p < prvKeys.length; p++) {
+            const entry = data.providers[prvKeys[p]];
+            if (!entry || typeof entry.urlPattern !== "string") throw new Error("Invalid provider");
+            // These expressions are otherwise compiled only when processing a request.
+            for (const key of ['rules', 'rawRules', 'referralMarketing', 'exceptions']) {
+                const patterns = getOrDefault(entry, key, []);
+                if (!Array.isArray(patterns)) throw new Error("Invalid rule list");
+                for (const pattern of patterns) {
+                    if (typeof pattern !== "string") throw new Error("Invalid rule");
+                    new RegExp(pattern, "i");
+                }
+            }
+
             //Create new provider
             providers.push(new Provider(prvKeys[p], getOrDefault(data.providers[prvKeys[p]], 'completeProvider', false),
                 getOrDefault(data.providers[prvKeys[p]], 'forceRedirection', false)));
@@ -281,24 +285,14 @@ function start() {
                 providers[p].addMethod(methods[re]);
             }
         }
+        return providers;
     }
 
-    /**
-     * Convert the external data to Objects and
-     * call the create provider function.
-     *
-     * @param  {String} retrievedText - pure data form github
-     */
-    function toObject(retrievedText) {
-        getKeys(storage.ClearURLsData.providers);
-        createProviders();
-    }
-
-    /**
-     * Deactivates ClearURLs, if no rules can be downloaded and also no old rules in storage
-     */
     function deactivateOnFailure() {
-        if (storage.ClearURLsData.length === 0) {
+        if (providers.length) {
+            storeHashStatus(4);
+            saveOnDisk(['hashStatus']);
+        } else {
             storage.globalStatus = false;
             storage.dataHash = "";
             changeIcon();
@@ -326,10 +320,9 @@ function start() {
             if (result.status === 200 && result.hash) {
                 dataHash = result.hash;
 
-                if (dataHash !== localDataHash.trim()) {
+                if (!providers.length || dataHash !== localDataHash.trim()) {
                     fetchFromURL();
                 } else {
-                    toObject(storage.ClearURLsData);
                     storeHashStatus(1);
                     saveOnDisk(['hashStatus']);
                 }
@@ -350,25 +343,24 @@ function start() {
     */
     function fetchFromURL() {
         const response = fetch(storage.ruleURL).then(async response => {
+            const data = (await response.text()).trim();
             return {
-                data: (await response.clone().text()).trim(),
-                hash: await sha256((await response.text()).trim()),
+                data,
+                hash: await sha256(data),
                 status: response.status
             }
         })
 
         response.then(result => {
             if (result.status === 200 && result.data) {
-                if (result.hash === dataHash.trim()) {
-                    storage.ClearURLsData = result.data;
-                    storage.dataHash = result.hash;
-                    storeHashStatus(2);
-                } else {
-                    storeHashStatus(3);
-                    console.error("The hash does not match. Expected `" + result.hash + "` got `" + dataHash.trim() + "`");
+                if (result.hash !== dataHash.trim()) {
+                    throw new Error("The rules hash does not match");
                 }
-                storage.ClearURLsData = JSON.parse(storage.ClearURLsData);
-                toObject(storage.ClearURLsData);
+                const data = JSON.parse(result.data);
+                providers = createProviders(data);
+                storage.ClearURLsData = data;
+                storage.dataHash = result.hash;
+                storeHashStatus(2);
                 saveOnDisk(['ClearURLsData', 'dataHash', 'hashStatus']);
             } else {
                 throw "The status code was not okay or the given rules were empty."
@@ -753,6 +745,14 @@ function start() {
      */
 
     loadOldDataFromStore();
+    if (!Array.isArray(storage.ClearURLsData) || storage.ClearURLsData.length) {
+        try {
+            providers = createProviders(storage.ClearURLsData);
+        } catch (error) {
+            console.error("[ClearURLs]: Invalid stored rules", error);
+            storage.ClearURLsData = [];
+        }
+    }
     getHash();
     setBadgedStatus();
 
