@@ -194,7 +194,12 @@ function initStorage(items) {
 
     if (!isEmpty(items)) {
         Object.entries(items).forEach(([key, value]) => {
-            setData(key, value);
+            try {
+                setData(key, value);
+            } catch (error) {
+                if (key !== "ClearURLsData") throw error;
+                console.error("[ClearURLs]: Invalid stored rules", error);
+            }
         });
     }
 }
