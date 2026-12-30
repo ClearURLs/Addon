@@ -239,7 +239,7 @@ function start() {
                 if (!Array.isArray(patterns)) throw new Error("Invalid rule list");
                 for (const pattern of patterns) {
                     if (typeof pattern !== "string") throw new Error("Invalid rule");
-                    new RegExp(pattern, "i");
+                    RegExp(pattern, "i"); // throws if the rule is invalid
                 }
             }
 
